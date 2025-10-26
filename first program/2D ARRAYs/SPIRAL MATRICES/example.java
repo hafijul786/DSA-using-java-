@@ -1,0 +1,50 @@
+public class example{
+    public static void printSpiral(int matrix[][]){
+        int startRow=0;
+        int startCol=0;
+        int endRow=matrix.length-1;
+        int endcol=matrix[0].length-1;
+      
+          //top col
+        while(startRow<=endRow  && startCol<=endcol){
+            for(int j=startCol; j<=endcol; j++){
+                System.out.print(matrix[startRow][j]+ " ");
+            }
+            //right col
+
+            for(int i=startRow+1; i<=endRow; i++){
+                System.out.print(matrix[i][endcol]+" ");
+            }
+
+            //buttom//
+            for(int j=endcol; j>=startCol; j--){
+                if(startRow==endRow){
+                    break;
+                }
+                System.out.print(matrix[endRow][j]+" ");
+            }
+
+            for(int i=endRow-1; i>=startRow; i--){
+                if(startCol==endcol){
+                    break;
+                }
+                System.out.print(matrix[i][startCol]+" ");
+            }
+            startCol++;
+            startRow++;
+            endRow--;
+            endcol--;
+        }
+
+        System.out.println();
+    }
+    public static void main(String[] args) {
+        int matrix[][]={{1,2,3,4},
+                        {5,6,7,8},
+                        {9,10,11,12},
+                        {13,14,15,16}};
+                        printSpiral(matrix);
+
+        
+    }
+}
